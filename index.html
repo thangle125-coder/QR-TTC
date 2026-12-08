@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Room Service Menu | TTC Hospitality — Ninh Thuận</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #142236;
+      --navy-deep: #0c1522;
+      --crimson: #b5242b;
+      --crimson-dark: #8f1920;
+      --gold: #c49745;
+      --gold-light: #e7c583;
+      --cream: #f8f5ef;
+      --paper: #fffdf9;
+      --ink: #1b222c;
+      --muted: #5c6573;
+      --line: #e5ded0;
+      --tag-bg: #f1e9da;
+      --shadow-sm: 0 4px 14px rgba(20, 34, 54, 0.05);
+      --shadow-md: 0 12px 28px rgba(20, 34, 54, 0.10);
+      --radius-card: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 96px;
+    }
+
+    /* Top Hospitality Header */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(196, 151, 69, 0.22), transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(181, 36, 43, 0.24), transparent 52%),
+        linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 65%, #233854 100%);
+      color: #ffffff;
+      padding: 34px 20px 30px;
+      text-align: center;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(231, 197, 131, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(32px, 8vw, 44px);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hours-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f4f1ea;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto 0;
+      max-width: 240px;
+    }
+
+    .ornament span.line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(231, 197, 131, 0.7));
+    }
+
+    .ornament span.line.right {
+      background: linear-gradient(270deg, transparent, rgba(231, 197, 131, 0.7));
+    }
+
+    .ornament span.diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: var(--gold-light);
+      display: inline-block;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Sticky Controls */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(248, 245, 239, 0.93);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 12px 0 10px;
+      border-bottom: 1px solid rgba(229, 222, 208, 0.7);
+    }
+
+    .toolbar-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px 11px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(196, 151, 69, 0.18);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .lang-toggle {
+      flex: 0 0 auto;
+      display: inline-flex;
+      background: var(--tag-bg);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(181, 36, 43, 0.24);
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 2px 11px;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0.55;
+    }
+
+    /* Menu Cards */
+    .dish-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dish-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .dish-card:hover {
+      border-color: rgba(196, 151, 69, 0.55);
+      box-shadow: 0 8px 22px rgba(20, 34, 54, 0.08);
+    }
+
+    .dish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .dish-title-en {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.28;
+    }
+
+    .dish-title-vi {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1.32;
+      margin-top: 2px;
+    }
+
+    .price-tag {
+      flex: 0 0 auto;
+      background: var(--tag-bg);
+      color: var(--navy);
+      border: 1px solid rgba(196, 151, 69, 0.35);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .dish-desc-en {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .dish-desc-vi {
+      font-size: 13.5px;
+      color: #2d3542;
+    }
+
+    /* Language Modes */
+    body.lang-vi .dish-title-en,
+    body.lang-vi .dish-desc-en {
+      display: none;
+    }
+
+    body.lang-en .dish-title-vi,
+    body.lang-en .dish-desc-vi {
+      display: none;
+    }
+
+    /* Empty State */
+    .empty-box {
+      display: none;
+      text-align: center;
+      padding: 34px 18px;
+      margin-top: 14px;
+      background: var(--paper);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-card);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Policy / Tax Footer */
+    .policy-card {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 15px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .policy-card p + p {
+      margin-top: 6px;
+    }
+
+    /* Floating Room Service Action Bar */
+    .floating-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 22px rgba(20, 34, 54, 0.08);
+    }
+
+    .floating-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .floating-meta {
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .floating-meta strong {
+      display: block;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .floating-meta span {
+      color: var(--muted);
+    }
+
+    .call-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(181, 36, 43, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .call-btn:active {
+      transform: scale(0.98);
+    }
+
+    @media (min-width: 640px) {
+      .dish-stack {
+        gap: 14px;
+      }
+      .dish-card {
+        padding: 17px 20px;
+      }
+    }
+  </style>
+</head>
+<body class="lang-both">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">TTC Hospitality • Resort - Ninh Thuận</div>
+      <h1>Room Service Menu</h1>
+      <div class="hours-badge">
+        <span>Service Hours / Giờ phục vụ:</span>
+        <strong>9:30 AM - 9:30 PM</strong>
+      </div>
+      <div class="ornament" aria-hidden="true">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line right"></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="container">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">&#128269;</span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Tìm món / Search (Phở, Beef, Pizza...)"
+            aria-label="Tìm kiếm món ăn"
+          />
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Ngôn ngữ hiển thị">
+          <button type="button" class="lang-btn active" data-lang="both">VI/EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="category-pills" role="tablist" aria-label="Nhóm món ăn">
+        <button type="button" class="pill-btn active" data-category="all">Tất cả (13)</button>
+        <button type="button" class="pill-btn" data-category="mains">Món chính &amp; Phở</button>
+        <button type="button" class="pill-btn" data-category="sandwich-pasta">Sandwich &amp; Mì Ý</button>
+        <button type="button" class="pill-btn" data-category="pizza-rice-fruit">Pizza, Cơm &amp; Trái cây</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="menuSections">
+      <section data-section="mains">
+        <div class="section-header">
+          <h2 class="section-title">Món Cuốn, Phở &amp; Món Chính</h2>
+          <div class="section-rule"></div>
+        </div>
+        <div class="dish-stack">
+          <article class="dish-card" data-category="mains" data-search="hand rolls goi cuon tom thit bun tuoi dau phong">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Hand Rolls</div>
+                <div class="dish-title-vi">Gỏi Cuốn Tôm Thịt</div>
+              </div>
+              <div class="price-tag">145,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Vietnamese rice paper rolls with fresh rice noodles, pork, steamed prawn, pan-fried mushroom &amp; carrot, cucumber, aromatic herbs &amp; peanut sauce.</p>
+            <p class="dish-desc-vi">Gỏi cuốn với tôm, thịt heo, nấm &amp; cà rốt xào, rau mùi, dưa leo, hành phi, bún tươi &amp; sốt đậu phộng.</p>
+          </article>
+
+          <article class="dish-card" data-category="mains" data-search="traditional pho truyen thong bo ga">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Traditional "Pho"</div>
+                <div class="dish-title-vi">Phở Truyền Thống</div>
+              </div>
+              <div class="price-tag">120,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Traditional Vietnamese rice noodle soup with 24 ingredients in beef stock. Served with your choice of Beef or Chicken, accompanied by aromatic herbs and condiments.</p>
+            <p class="dish-desc-vi">Phở truyền thống Việt Nam, quý khách có thể chọn thịt bò hoặc thịt gà. Phục vụ cùng ngò tàu, quế thái, giá, rau thơm, chanh, ớt, hành tây, hành lá và các loại tương ăn kèm.</p>
+          </article>
+
+          <article class="dish-card" data-category="mains" data-search="shaky beef bo luc lac khoai tay chien">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Shaky Beef</div>
+                <div class="dish-title-vi">Bò Lúc Lắc</div>
+              </div>
+              <div class="price-tag">220,000 VND</div>
+            </div>
+            <p class="dish-desc-en">"Luc Lac" style beef tenderloin with a trio of bell peppers, onion, tomato, and spring onion. Served with French fries and a soy lime-chili sauce.</p>
+            <p class="dish-desc-vi">Bò phi-lê xào "Lúc Lắc" với ớt chuông, hành tây, cà chua, hành lá. Dùng kèm với khoai tây chiên, rau sống &amp; sốt xì dầu chanh ớt.</p>
+          </article>
+
+          <article class="dish-card" data-category="mains" data-search="chicken cordon bleu uc ga cuon pho mai sot kem nam">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Chicken Cordon Bleu</div>
+                <div class="dish-title-vi">Ức Gà Cuộn Phô Mai</div>
+              </div>
+              <div class="price-tag">275,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Crispy "Cordon Bleu" chicken rolls stuffed with cheese and ham. Served with carrots, cauliflower, potato purée with mushroom cream sauce.</p>
+            <p class="dish-desc-vi">Ức gà cuộn thịt nguội và phô mai tẩm bột chiên xù. Phục vụ kèm rau củ nướng, khoai tây nghiền với sốt kem nấm.</p>
+          </article>
+
+          <article class="dish-card" data-category="mains" data-search="beef stroganoff bo nau kem chua mi y com trang">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Beef Stroganoff</div>
+                <div class="dish-title-vi">Bò Nấu Kem Chua</div>
+              </div>
+              <div class="price-tag">250,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Beef tenderloin, sour cream, mushrooms, and parsley. Served over Spaghetti or steamed rice.</p>
+            <p class="dish-desc-vi">Bò phi-lê, kem chua, nấm, ngò tây. Dùng kèm mì ý hoặc cơm trắng.</p>
+          </article>
+
+          <article class="dish-card" data-category="mains" data-search="wok-fried rice noodles mi xao tu chon hai san bo heo ga">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Wok-Fried Rice Noodles</div>
+                <div class="dish-title-vi">Mì Xào Tự Chọn</div>
+              </div>
+              <div class="price-tag">160,000 VND</div>
+            </div>
+            <p class="dish-desc-en">With your choice of Seafood, Beef, Pork, or Chicken. Served with vegetables &amp; soy chili sauce.</p>
+            <p class="dish-desc-vi">Mì xào tự chọn với Hải sản, Thịt bò, Thịt heo hoặc Thịt gà, kèm rau. Nước chấm xì dầu ớt.</p>
+          </article>
+        </div>
+      </section>
+
+      <section data-section="sandwich-pasta">
+        <div class="section-header">
+          <h2 class="section-title">Sandwich &amp; Mì Ý</h2>
+          <div class="section-rule"></div>
+        </div>
+        <div class="dish-stack">
+          <article class="dish-card" data-category="sandwich-pasta" data-search="club sandwich banh mi kep kieu club ga nuong trung">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Club Sandwich</div>
+                <div class="dish-title-vi">Bánh Mì Kẹp Kiểu Club</div>
+              </div>
+              <div class="price-tag">240,000 VND</div>
+            </div>
+            <p class="dish-desc-en">"Cicilia" style Club Sandwich with grilled chicken, honey ham, bacon, fried egg, tomato, and onion chutney. Served with French fries &amp; organic mixed green salad.</p>
+            <p class="dish-desc-vi">Bánh mì kẹp 3 tầng với thịt nguội, thịt gà nướng, thịt xông khói, trứng chiên, rau, hành tây và cà chua. Phục vụ kèm khoai tây chiên và salad trộn kiểu Âu.</p>
+          </article>
+
+          <article class="dish-card" data-category="sandwich-pasta" data-search="tuna sandwich banh mi kep ca ngu salad">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Tuna Sandwich</div>
+                <div class="dish-title-vi">Bánh Mì Kẹp Cá Ngừ</div>
+              </div>
+              <div class="price-tag">220,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Served with French fries &amp; organic mixed green salad.</p>
+            <p class="dish-desc-vi">Bánh mì kẹp cá ngừ. Phục vụ kèm salad trộn kiểu Âu và khoai tây chiên.</p>
+          </article>
+
+          <article class="dish-card" data-category="sandwich-pasta" data-search="italian pasta mi y tu chon bolognese napolitano carbonara parmesan">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Italian Pasta</div>
+                <div class="dish-title-vi">Mì Ý Tự Chọn</div>
+              </div>
+              <div class="price-tag">220,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Spaghetti with your choice of Bolognese, Napolitano, or Carbonara sauce. Served with Parmesan cheese.</p>
+            <p class="dish-desc-vi">Mì Ý tự chọn: Mì Ý với sốt bò bằm (Bolognese), sốt cà chua (Napolitano), hoặc sốt kem nấm (Carbonara). Dùng kèm phô mai Parmesan.</p>
+          </article>
+        </div>
+      </section>
+
+      <section data-section="pizza-rice-fruit">
+        <div class="section-header">
+          <h2 class="section-title">Pizza, Cơm &amp; Trái Cây</h2>
+          <div class="section-rule"></div>
+        </div>
+        <div class="dish-stack">
+          <article class="dish-card" data-category="pizza-rice-fruit" data-search="supreme pizza thap cam bo thit xong khoi mozzarella">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Supreme Pizza</div>
+                <div class="dish-title-vi">Pizza Thập Cẩm</div>
+              </div>
+              <div class="price-tag">200,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Beef, bacon, pepperoni, mushroom, capsicum, onion, Mozzarella cheese &amp; tomato sauce.</p>
+            <p class="dish-desc-vi">Bánh Pizza với thịt bò, thịt xông khói, xúc xích tỏi, nấm, ớt chuông, hành tây, phô mai Mozzarella &amp; sốt cà chua.</p>
+          </article>
+
+          <article class="dish-card" data-category="pizza-rice-fruit" data-search="hawaiian seafood pizza hai san kieu hawaii tom muc ngheu thom dua">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Hawaiian Seafood Pizza</div>
+                <div class="dish-title-vi">Pizza Hải Sản Kiểu Hawaii</div>
+              </div>
+              <div class="price-tag">180,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Seafood pizza with prawn, clam, calamari, pineapple, onion, mushroom, Mozzarella cheese &amp; tomato sauce.</p>
+            <p class="dish-desc-vi">Bánh Pizza hải sản với tôm, mực, nghêu, thơm (dứa), nấm, hành tây, phô mai Mozzarella &amp; sốt cà chua.</p>
+          </article>
+
+          <article class="dish-card" data-category="pizza-rice-fruit" data-search="fried rice meat seafood vegetable com chien tu chon">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Fried Rice (Meat/Seafood/Vegetable)</div>
+                <div class="dish-title-vi">Cơm Chiên Tự Chọn</div>
+              </div>
+              <div class="price-tag">165,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Steamed rice fried with egg, vegetables, and your choice of diced meat or seafood.</p>
+            <p class="dish-desc-vi">Cơm chiên trứng và rau củ, tự chọn dùng kèm với thịt hoặc hải sản.</p>
+          </article>
+
+          <article class="dish-card" data-category="pizza-rice-fruit" data-search="seasonal fruit plate trai cay theo mua">
+            <div class="dish-header">
+              <div>
+                <div class="dish-title-en">Seasonal Fruit Plate</div>
+                <div class="dish-title-vi">Trái Cây Theo Mùa</div>
+              </div>
+              <div class="price-tag">125,000 VND</div>
+            </div>
+            <p class="dish-desc-en">Fresh selection of seasonal sliced fruits.</p>
+            <p class="dish-desc-vi">Trái cây tươi theo mùa.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div id="emptyState" class="empty-box">
+      Không tìm thấy món phù hợp. / No matching dishes found.
+    </div>
+
+    <footer class="policy-card">
+      <p>Giá thực đơn được tính bằng Việt Nam đồng (VNĐ), đã bao gồm 5% phí phục vụ và thuế VAT theo quy định.</p>
+      <p>All prices are in Vietnam Dong (VND), inclusive of 5% service charge and applicable VAT.</p>
+    </footer>
+  </main>
+
+  <div class="floating-bar">
+    <div class="floating-inner">
+      <div class="floating-meta">
+        <strong>Room Service • 9:30 AM - 9:30 PM</strong>
+        <span>Inclusive of 5% service charge &amp; VAT</span>
+      </div>
+      <!-- Thay SO_NOI_BO_HOAC_HOTLINE bang so dien thoai/so noi bo dat mon can dung -->
+      <a class="call-btn" href="tel:02593874047" aria-label="Gọi đặt món Room Service">
+        <span>&#9742;</span>
+        <span>Order / Đặt món</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("searchInput");
+      const pillButtons = document.querySelectorAll(".pill-btn");
+      const langButtons = document.querySelectorAll(".lang-btn");
+      const cards = document.querySelectorAll(".dish-card");
+      const sections = document.querySelectorAll("section[data-section]");
+      const emptyState = document.getElementById("emptyState");
+
+      let activeCategory = "all";
+
+      function normalizeText(text) {
+        return text
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "")
+          .replace(/đ/g, "d");
+      }
+
+      function applyFilters() {
+        const q = normalizeText(searchInput.value.trim());
+        let visibleCards = 0;
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          const hay = normalizeText(card.textContent + " " + (card.getAttribute("data-search") || ""));
+          const okCat = activeCategory === "all" || cat === activeCategory;
+          const okQuery = !q || hay.includes(q);
+          const show = okCat && okQuery;
+          card.style.display = show ? "" : "none";
+          if (show) visibleCards++;
+        });
+
+        sections.forEach((sec) => {
+          const hasItem = Array.from(sec.querySelectorAll(".dish-card")).some(
+            (c) => c.style.display !== "none"
+          );
+          sec.style.display = hasItem ? "" : "none";
+        });
+
+        emptyState.style.display = visibleCards === 0 ? "block" : "none";
+      }
+
+      pillButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pillButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.getAttribute("data-category");
+          applyFilters();
+        });
+      });
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          langButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const mode = btn.getAttribute("data-lang");
+          document.body.classList.remove("lang-both", "lang-vi", "lang-en");
+          document.body.classList.add("lang-" + mode);
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+    })();
+  </script>
+</body>
+</html>
